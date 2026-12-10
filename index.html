@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Lines.com </title>
+<meta name="description" content="Cozy Lines — بورتريه ديجيتال handmade مرسوم بإيدي على فريم، كوباية ايس كوفي، ميدالية أكليريك وخشب، أباجورة مضيئة، مراية، وتابلوه خشب. اختاري قطعتك وارفعي صورتك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FBF3B6'/%3E%3Cpath d='M16 4l2.2 8.2L26 16l-7.8 2.2L16 28l-2.2-9.8L6 16l7.8-3.8z' fill='%23E8539B'/%3E%3C/svg%3E">
+<style>
+/* ============ Cozy Lines — design system ============ */
+:root{
+  --yellow:#FBF3B6;        /* butter background */
+  --yellow-soft:#FDF6C8;
+  --pink:#E8539B;          /* brand pink */
+  --pink-deep:#D67095;
+  --pink-check:#F9B7C6;    /* checkerboard pink */
+  --pink-soft:#FBE4EC;
+  --teal:#17787F;
+  --blue:#8FD8E8;
+  --peach:#F7C877;
+  --gold:#F5B301;
+  --mint:#C6D9A8;
+  --taupe:#6B5B4F;         /* body text */
+  --taupe-soft:#8a786a;
+  --ink:#4a3b30;
+  --cream:#FFFDF5;
+  --shadow:0 6px 0 rgba(107,91,79,.12), 0 14px 30px rgba(107,91,79,.18);
+  --radius:34px 24px 38px 22px / 28px 36px 20px 32px;
+  --radius-2:26px 20px 30px 18px / 22px 28px 16px 24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Cairo",system-ui,sans-serif;
+  background:var(--yellow);
+  color:var(--taupe);
+  line-height:1.85;
+  font-size:17px;
+  overflow-x:hidden;
+  position:relative;
+}
+/* subtle paper grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.45 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity:.06;mix-blend-mode:multiply;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin-inline:auto;position:relative;z-index:2}
+
+/* checkerboard band */
+.checkerband{
+  height:30px;
+  background-image:repeating-conic-gradient(var(--pink-check) 0 25%, var(--yellow) 0 50%);
+  background-size:26px 26px;
+  width:100%;
+}
+.checkerband.thin{height:18px;background-size:20px 20px}
+
+/* sparkle (4-point star) */
+.spark{
+  position:absolute;width:34px;height:34px;background:var(--gold);
+  clip-path:polygon(50% 0%,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0% 50%,42% 42%);
+  z-index:2;filter:drop-shadow(0 2px 0 rgba(0,0,0,.06));
+}
+.spark.pink{background:var(--pink);width:24px;height:24px}
+.spark.mint{background:var(--mint);width:20px;height:20px}
+.spark.blue{background:var(--blue);width:22px;height:22px}
+.spark.peach{background:var(--peach);width:26px;height:26px}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:.9}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
+.spark{animation:twinkle 3.5s ease-in-out infinite}
+
+/* buttons */
+.btn{
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:1.05rem;
+  border:none;cursor:pointer;padding:14px 28px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease,box-shadow .15s ease;
+  text-align:center;line-height:1.2;
+}
+.btn:active{transform:translateY(2px)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pink-deep),0 10px 20px rgba(232,83,155,.3)}
+.btn-pink:hover{transform:translateY(-1px)}
+.btn-outline{background:var(--cream);color:var(--pink);border:2.5px dashed var(--pink)}
+.btn-outline:hover{background:var(--pink-soft)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 5px 0 #0f5d63}
+.btn-small{padding:10px 18px;font-size:.92rem}
+
+/* ===== Nav ===== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,243,182,.92);backdrop-filter:blur(8px);
+  border-bottom:3px dashed rgba(232,83,155,.25);
+}
+.nav-inner{display:flex;align-items:center;gap:18px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:46px;height:46px;border-radius:14px 10px 16px 8px;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 0 var(--pink-check)}
+.brand-name{font-family:"Gochi Hand",cursive;font-size:1.7rem;color:var(--pink);letter-spacing:.5px;line-height:1}
+.nav-links{display:flex;gap:6px;margin-inline-start:auto}
+.nav-links a{
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:600;font-size:.98rem;
+  color:var(--taupe);padding:8px 14px;border-radius:999px;transition:.15s;
+}
+.nav-links a:hover{background:var(--pink-soft);color:var(--pink)}
+.nav-cta{margin-inline-start:6px}
+.nav-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--pink);cursor:pointer;padding:6px}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:54px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-kicker{
+  font-family:"Caveat",cursive;font-size:1.7rem;color:var(--teal);font-weight:600;
+  display:inline-block;background:var(--cream);padding:2px 18px;border-radius:999px;
+  border:2px solid var(--mint);transform:rotate(-2deg);margin-bottom:6px;
+}
+.hero-title{
+  font-family:"Gochi Hand",cursive;font-size:clamp(3.2rem,10vw,5.6rem);
+  color:var(--pink);line-height:.95;letter-spacing:1px;margin:6px 0 4px;
+  text-shadow:4px 4px 0 var(--blue);
+}
+.hero-title span{color:var(--teal);text-shadow:4px 4px 0 var(--peach)}
+.hero-sub{font-size:1.18rem;color:var(--ink);max-width:30ch;font-weight:600;margin-top:10px}
+.hero-by{font-family:"Patrick Hand",cursive;font-size:1.25rem;color:var(--pink-deep);margin-top:14px}
+.hero-by b{color:var(--pink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-visual{position:relative;display:flex;justify-content:center}
+.hero-frame{
+  position:relative;background:var(--cream);padding:14px;border-radius:var(--radius);
+  box-shadow:var(--shadow);border:3px solid #fff;max-width:420px;transform:rotate(2deg);
+}
+.hero-frame img{border-radius:24px 16px 28px 14px;aspect-ratio:1;object-fit:cover}
+.hero-frame .spark.s1{top:-18px;right:-14px}
+.hero-frame .spark.s2{bottom:-14px;left:-16px;animation-delay:.8s}
+.hero-frame .spark.s3{top:30%;left:-22px;animation-delay:1.4s}
+
+/* arcs in corners */
+.arc{position:absolute;border:3px solid var(--blue);border-radius:50%;opacity:.5;z-index:0}
+.arc.a1{top:-160px;right:-160px;width:340px;height:340px;border-color:var(--pink)}
+.arc.a2{bottom:-180px;left:-150px;width:300px;height:300px;border-color:var(--mint)}
+
+/* ===== Section heads ===== */
+.section{padding:60px 0;position:relative}
+.section-head{text-align:center;margin-bottom:40px}
+.eyebrow{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--teal);font-weight:700}
+.section-title{
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3rem);
+  color:var(--pink);line-height:1.1;display:inline-block;position:relative;
+}
+.section-title::after{
+  content:"";display:block;height:8px;width:60%;margin:6px auto 0;border-radius:999px;
+  background:repeating-linear-gradient(90deg,var(--pink) 0 14px,transparent 14px 22px);
+}
+.section-intro{max-width:60ch;margin:14px auto 0;color:var(--taupe-soft);font-size:1.05rem}
+
+/* ===== About ===== */
+.about{background:var(--pink-soft);position:relative}
+.about::before,.about::after{content:"";position:absolute;left:0;right:0;height:18px;background-image:repeating-conic-gradient(var(--pink-check) 0 25%, var(--pink-soft) 0 50%);background-size:20px 20px}
+.about::before{top:0}.about::after{bottom:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:36px 0}
+.about-text p{margin-bottom:14px;font-size:1.06rem}
+.about-text .lead{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:1.35rem;color:var(--ink)}
+.about-card{
+  background:var(--cream);border-radius:var(--radius);padding:18px;border:3px solid #fff;
+  box-shadow:var(--shadow);transform:rotate(-2deg);position:relative;max-width:360px;margin-inline:auto;
+}
+.about-card img{border-radius:22px 14px 24px 12px;aspect-ratio:1;object-fit:cover}
+.about-card .spark{top:-16px;left:-14px}
+
+/* ===== Products ===== */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;align-items:stretch}
+.product-card{
+  background:var(--cream);border-radius:var(--radius);overflow:hidden;border:3px solid #fff;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease;
+  position:relative;height:100%;
+}
+.product-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.product-media{position:relative;cursor:pointer;overflow:hidden;background:var(--yellow-soft)}
+.product-media img{aspect-ratio:1;object-fit:cover;transition:transform .4s ease}
+.product-media:hover img{transform:scale(1.06)}
+.product-media .order-pill{
+  position:absolute;inset:auto 50% 50% auto;transform:translate(50%,50%);
+  background:rgba(255,255,255,.92);color:var(--pink);font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:999px;display:flex;gap:5px;
+  align-items:center;opacity:0;transition:opacity .2s;white-space:nowrap;
+}
+.product-media:hover .order-pill{opacity:1}
+.product-media .badge{
+  position:absolute;top:10px;inset-inline-start:10px;background:var(--pink);color:#fff;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px;
+}
+.product-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product-name{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink)}
+.product-desc{font-size:.92rem;color:var(--taupe-soft);line-height:1.7;flex:1}
+.product-price{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--teal);font-size:.95rem}
+.product-price b{color:var(--pink)}
+.product-btn{margin-top:6px}
+
+/* ===== How it works ===== */
+.how{background:var(--yellow-soft);position:relative}
+.how::before,.how::after{content:"";position:absolute;left:0;right:0;height:18px;background-image:repeating-conic-gradient(var(--mint) 0 25%, var(--yellow-soft) 0 50%);background-size:20px 20px}
+.how::before{top:0}.how::after{bottom:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:30px 0}
+.step{
+  background:var(--cream);border-radius:var(--radius-2);padding:26px 18px;text-align:center;
+  border:3px solid #fff;box-shadow:var(--shadow);position:relative;
+}
+.step-num{
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"Gochi Hand",cursive;font-size:1.5rem;color:#fff;margin:0 auto 12px;
+  box-shadow:0 4px 0 rgba(0,0,0,.1);
+}
+.step:nth-child(1) .step-num{background:var(--pink)}
+.step:nth-child(2) .step-num{background:var(--teal)}
+.step:nth-child(3) .step-num{background:var(--peach)}
+.step:nth-child(4) .step-num{background:var(--mint)}
+.step h3{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.12rem;color:var(--ink);margin-bottom:6px}
+.step p{font-size:.9rem;color:var(--taupe-soft);line-height:1.6}
+
+/* ===== Packaging ===== */
+.packaging{padding:60px 0}
+.packaging-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.packaging-card{
+  background:var(--cream);padding:14px;border-radius:var(--radius);border:3px solid #fff;
+  box-shadow:var(--shadow);transform:rotate(-2deg);position:relative;max-width:440px;
+}
+.packaging-card img{border-radius:22px 14px 26px 12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.packaging-card .spark{top:-14px;right:-12px}
+.packaging-text h3{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.8rem;color:var(--pink);margin-bottom:12px}
+.packaging-text p{margin-bottom:12px;font-size:1.06rem}
+
+/* ===== Footer ===== */
+.footer{background:var(--ink);color:#FBF3B6;padding:46px 0 26px;position:relative}
+.footer::before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background-image:repeating-conic-gradient(var(--pink-check) 0 25%, var(--yellow) 0 50%);background-size:20px 20px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;align-items:start;margin-top:14px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.footer-brand img{width:54px;height:54px;border-radius:14px 10px 16px 8px;object-fit:cover}
+.footer-brand .b-name{font-family:"Gochi Hand",cursive;font-size:1.8rem;color:var(--pink)}
+.footer p{font-size:.95rem;color:#e9dcae;max-width:34ch}
+.footer h4{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--pink);margin-bottom:10px;font-size:1.05rem}
+.footer ul{list-style:none}
+.footer li{margin-bottom:8px}
+.footer a:hover{color:var(--pink)}
+.social-row{display:flex;gap:10px;flex-wrap:wrap}
+.social{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);
+  padding:8px 14px;border-radius:999px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:600;font-size:.92rem;
+  border:1.5px solid rgba(255,255,255,.15);
+}
+.social:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.social svg{width:18px;height:18px;fill:currentColor}
+.footer-bottom{text-align:center;margin-top:30px;padding-top:18px;border-top:1.5px dashed rgba(255,255,255,.18);font-size:.86rem;color:#c8b98a;font-family:"Patrick Hand",cursive;font-size:1rem}
+
+/* ===== Floating WhatsApp ===== */
+.wa-float{
+  position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;
+  width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(37,211,102,.5);
+  opacity:0;visibility:hidden;transform:translateY(20px) scale(.8);
+  transition:opacity .3s ease,transform .3s ease,background .15s;
+}
+.wa-float.show{opacity:1;visibility:visible;transform:none}
+.wa-float.show:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* ===== Modal ===== */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;
+  background:rgba(74,59,48,.55);backdrop-filter:blur(4px);padding:20px;overflow-y:auto;
+}
+.modal.open{display:flex}
+.modal-card{
+  background:var(--yellow);border-radius:28px 20px 32px 18px;width:min(620px,100%);
+  margin:auto;border:4px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.3);
+  position:relative;overflow:hidden;animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-checker{height:18px;background-image:repeating-conic-gradient(var(--pink-check) 0 25%, var(--yellow) 0 50%);background-size:20px 20px}
+.modal-body{padding:22px 24px 26px;max-height:calc(100vh - 80px);overflow-y:auto}
+.modal-close{
+  position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;
+  background:var(--cream);border:2px solid var(--pink);color:var(--pink);font-size:1.3rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;z-index:3;
+}
+.modal-close:hover{background:var(--pink);color:#fff}
+.modal-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.6rem;color:var(--pink);text-align:center;margin-bottom:4px}
+.modal-sub{text-align:center;color:var(--taupe-soft);font-size:.95rem;margin-bottom:18px;font-family:"Patrick Hand",cursive;font-size:1.1rem}
+.selected-product{display:flex;gap:12px;align-items:center;background:var(--pink-soft);padding:10px 12px;border-radius:18px;margin-bottom:18px;border:2px dashed var(--pink-check)}
+.selected-product img{width:64px;height:64px;border-radius:14px 10px 16px 8px;object-fit:cover}
+.selected-product .sp-name{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--ink);font-size:1.05rem}
+.selected-product .sp-label{font-size:.8rem;color:var(--pink);font-weight:600}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
+.field.full{grid-column:1/-1}
+.field label{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:600;font-size:.92rem;color:var(--ink)}
+.field label .req{color:var(--pink)}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=number],.field textarea{
+  font-family:"Cairo",sans-serif;font-size:1rem;padding:11px 14px;border:2px solid var(--pink-check);
+  border-radius:14px;background:var(--cream);color:var(--ink);transition:.15s;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.field textarea{resize:vertical;min-height:80px}
+.field input[type=number]{max-width:140px}
+
+/* upload box */
+.upload{
+  border:2.5px dashed var(--pink-check);border-radius:18px;padding:16px;text-align:center;
+  background:var(--cream);cursor:pointer;transition:.15s;position:relative;
+}
+.upload:hover{border-color:var(--pink);background:var(--pink-soft)}
+.upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload .u-icon{font-size:1.8rem}
+.upload .u-text{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--pink);font-size:.96rem;margin-top:4px}
+.upload .u-hint{font-size:.8rem;color:var(--taupe-soft)}
+.upload.has-file{border-style:solid;border-color:var(--mint);background:#f4f8e9}
+.upload-preview{display:none;margin-top:10px}
+.upload-preview img{max-height:120px;border-radius:12px;margin:0 auto}
+.upload.has-file .upload-preview{display:block}
+.upload.has-file .u-default{display:none}
+
+/* payment */
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pay-opt{position:relative}
+.pay-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pay-opt label{
+  display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--cream);border:2px solid var(--pink-check);border-radius:14px;
+  padding:10px 12px;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;
+  color:var(--ink);font-size:.92rem;cursor:pointer;transition:.15s;
+}
+.pay-opt label .opt-price{font-size:.76rem;font-weight:600;opacity:.8;font-family:"Cairo",sans-serif}
+.pay-opt input:checked + label .opt-price{opacity:1;font-weight:700}
+.pay-opt input:checked + label{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 4px 0 var(--pink-deep)}
+.pay-details{
+  background:var(--mint);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:.95rem;
+  color:var(--ink);display:none;font-weight:600;
+}
+.pay-details.show{display:block}
+.people-options{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.people-summary{
+  background:var(--pink-soft);border:2px dashed var(--pink-check);border-radius:14px;padding:10px 14px;margin-top:10px;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--ink);font-size:1rem;display:none;
+}
+.people-summary.show{display:block}
+.people-summary b{color:var(--pink)}
+.pay-details b{color:var(--teal);font-family:"Baloo Bhaijaan 2",sans-serif}
+.pay-details .copy{cursor:pointer;color:var(--pink);font-weight:700;margin-inline-start:8px}
+
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.form-actions .btn{flex:1;min-width:200px}
+.or-divider{text-align:center;color:var(--taupe-soft);font-size:.85rem;margin:8px 0;font-family:"Patrick Hand",cursive;font-size:1.05rem;position:relative}
+.or-divider::before,.or-divider::after{content:"";position:absolute;top:50%;width:38%;height:1.5px;border-bottom:1.5px dashed var(--pink-check)}
+.or-divider::before{inset-inline-start:0}.or-divider::after{inset-inline-end:0}
+
+.form-note{font-size:.82rem;color:var(--taupe-soft);text-align:center;margin-top:10px;line-height:1.6}
+
+/* success modal */
+.success-card{text-align:center;padding:30px 24px}
+.success-icon{
+  width:74px;height:74px;border-radius:50%;background:var(--mint);margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#fff;
+  box-shadow:0 6px 0 #a9bf82;
+}
+.success-card h3{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.7rem;color:var(--pink);margin-bottom:8px}
+.success-card p{color:var(--taupe);margin-bottom:18px;font-size:1.05rem}
+
+/* ===== Responsive ===== */
+@media (max-width:860px){
+  .hero-grid,.about-grid,.packaging-grid{grid-template-columns:1fr;gap:30px}
+  .hero-visual{order:-1}
+  .hero-frame{max-width:300px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .steps{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:absolute;top:100%;inset-inline:0;background:var(--yellow);flex-direction:column;padding:10px 5%;border-bottom:3px dashed var(--pink-check);box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px}
+  .nav-toggle{display:block;margin-inline-start:auto}
+  .nav-cta{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .form-grid,.pay-options{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .form-actions .btn{min-width:100%}
+  .modal-body{padding:18px 16px 22px}
+}
+</style>
+</head>
+<body>
+<!-- top checker band -->
+<div class="checkerband" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner container">
+    <a class="brand" href="#top">
+      <img src="assets/logo.jpg" alt="Cozy Lines logo" class="brand-logo">
+      <span class="brand-name">Cozy Lines</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">عن Cozy Lines</a>
+      <a href="#products">الشغل</a>
+      <a href="#how">إزاي تطلبي</a>
+      <a href="#contact">تواصلي</a>
+    </nav>
+    <button class="btn btn-pink btn-small nav-cta" onclick="openOrder()">اطلبي دلوقتي </button>
+    <button class="nav-toggle" aria-label="القائمة" onclick="toggleNav()">☰</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <span class="arc a1" aria-hidden="true"></span>
+  <span class="arc a2" aria-hidden="true"></span>
+  <span class="spark" style="top:18%;left:6%"></span>
+  <span class="spark mint" style="top:60%;right:8%;animation-delay:1s"></span>
+  <span class="spark pink" style="top:30%;right:14%;animation-delay:1.6s"></span>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="hero-kicker">Handmade digital art ✿</span>
+      <h1 class="hero-title">Cozy<br><span>Lines</span></h1>
+      <p class="hero-sub">بورتريه ديجيتال مرسوم بإيدي، على القطعة اللي تختاريها </p>
+      <p class="hero-by"><b>by jaydaa ayman</b> </p>
+      <div class="hero-cta">
+        <button class="btn btn-pink" onclick="document.getElementById('products').scrollIntoView()">شوفي الشغل</button>
+        <button class="btn btn-outline" onclick="openOrder()">اطلبي بورتريهك</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <img src="assets/hero.jpeg" alt="بورتريه Cozy Lines ديجيتال">
+        <span class="spark s1"></span>
+        <span class="spark pink s2"></span>
+        <span class="spark blue s3"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about section" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <span class="eyebrow">قصة Cozy Lines</span>
+      <p class="lead">كل بورتريه بيترسم بإيدي من الصفر، مش Ai ولا تطبيق جاهز.</p>
+      <p>Cozy Lines بدأت من شغفي بالرسم وبالحاجة إننا نخلي اللحظات الحلوة والناس اللي بنحبها تفضل قدامنا كل يوم، على قطعة تحبها وتستخدمها. كل خط بيرسم بإيدِك، بألوان  دافية وبلمسة  تليق على أي ركن في بيتك أو هدية لحد تحبه.</p>
+      <p>بتختاري القطعة ، ترفعيلي الصورة اللي عايزاها تترسم، وأنا أبدأ أرسمها بكل حب وأوصّلهالك في الميعاد  </p>
+    </div>
+    <div class="about-card">
+      <img src="assets/logo.jpg" alt="Cozy Lines —  جيداء أيمن">
+      <span class="spark"></span>
+      <span class="spark mint" style="bottom:-12px;right:-10px;animation-delay:.6s"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section products" id="products">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">اختاري قطعتك</span>
+      <h2 class="section-title">شغلنا</h2>
+      <p class="section-intro">دوسي على صورة أي قطعة عشان ترفعي صورتك وتبدأي الأوردر.</p>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section how" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">خطوة بخطوة</span>
+      <h2 class="section-title">إزاي تطلبي؟</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>اختاري القطعة</h3><p>تصفّحي الأقسام ودوّسي على القطعة اللي عجبتك.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>ارفعي صورتك</h3><p>ارفعي الصورة اللي عايزاها تترسم، واكتبي أي تفاصيل.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>ادفعي مقدّم</h3><p>اختاري طريقة الدفع وارفعي إيصال الدفع.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>استلمي بورتريهك</h3><p>أبدأ أرسم فور تأكيد الأوردر وأوصّلك في الميعاد.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo.jpg" alt="Cozy Lines">
+          <span class="b-name">Cozy Lines</span>
+        </div>
+        <p>Handmade digital art — بورتريه ديجيتال مرسوم بإيدي، بقلم جيداء أيمن. كل قطعة فريدة ومصنوعة بكل حب.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#products">الشغل</a></li>
+          <li><a href="#how">إزاي تطلبي</a></li>
+          <li><a href="#about">عن Cozy Lines</a></li>
+          <li><a href="#" onclick="openOrder();return false">اطلبي دلوقتي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصلي معايا</h4>
+        <div class="social-row" id="socialRow"></div>
+        <p style="margin-top:12px">لأي استفسار أو طلب خاص، راسليني على واتساب أو انستجرام وردّ عليكي في وقت قصير </p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Cozy Lines — كل الحقوق محفوظة · صُنع بكل حب </div>
+  </div>
+</footer>
+
+<!-- floating whatsapp -->
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4c-1.4 0-2.7-.4-3.9-1l-.3-.1-2.9.8.8-2.8-.2-.3a8.2 8.2 0 0 1-1.5-4.7c0-4.5 3.7-8.1 8-8.1z"/></svg>
+</a>
+
+<!-- ===== ORDER MODAL ===== -->
+<div class="modal" id="orderModal">
+  <div class="modal-card">
+    <div class="modal-checker" aria-hidden="true"></div>
+    <button class="modal-close" onclick="closeOrder()" aria-label="إغلاق">×</button>
+    <div class="modal-body">
+      <h2 class="modal-title">اطلبي بورتريهك </h2>
+      <p class="modal-sub">املي البيانات وارفعي صورتك وهبدأ أرسمها فور تأكيد الدفع</p>
+
+      <div class="selected-product" id="selectedProduct">
+        <img id="spImg" src="assets/frame.jpeg" alt="">
+        <div>
+          <div class="sp-label">القطعة المختارة</div>
+          <div class="sp-name" id="spName">بورتريه فريم</div>
+        </div>
+      </div>
+
+      <form id="orderForm" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value=" أوردر جديد من Cozy Lines">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="nextUrl" value="">
+        <input type="hidden" name="المنتج" id="productField" value="">
+
+        <div class="form-grid">
+          <div class="field full">
+            <label>عدد الأشخاص في البورتريه <span class="req">*</span></label>
+            <div class="pay-options people-options" id="peopleOptions"></div>
+            <div class="people-summary" id="peopleSummary"></div>
+            <input type="hidden" name="السعر_المعروض" id="priceField" value="">
+          </div>
+          <div class="field">
+            <label>الاسم <span class="req">*</span></label>
+            <input type="text" name="الاسم" required placeholder="اسمك">
+          </div>
+          <div class="field">
+            <label>رقم الموبايل <span class="req">*</span></label>
+            <input type="tel" name="رقم_الموبايل" required placeholder="01xxxxxxxxx" dir="ltr">
+          </div>
+          <div class="field">
+            <label>إيميل (اختياري)</label>
+            <input type="email" name="الإيميل" placeholder="email@example.com" dir="ltr">
+          </div>
+          <div class="field">
+            <label>الكمية</label>
+            <input type="number" name="الكمية" value="1" min="1" max="20">
+          </div>
+
+          <div class="field full">
+            <label>ارفعي الصورة اللي عايزاها تترسم <span class="req">*</span></label>
+            <div class="upload" id="photoUpload">
+              <input type="file" name="الصورة_المرجعية" accept="image/*" required onchange="previewFile(this,'photoUpload')">
+              <div class="u-default">
+                <div class="u-icon">📷</div>
+                <div class="u-text">دوسي هنا وارفعي صورتك</div>
+                <div class="u-hint">JPG / PNG — وضوح عالي عشان رسم أدق</div>
+              </div>
+              <div class="upload-preview"><img id="photoUploadPrev" alt="معاينة"></div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>ملاحظات (اختياري)</label>
+            <textarea name="ملاحظات" placeholder="خلفية، ألوان، نص تحب أكتبه، تفاصيل معينة..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>طريقة الدفع <span class="req">*</span></label>
+            <div class="pay-options" id="payOptions"></div>
+            <div class="pay-details" id="payDetails"></div>
+          </div>
+
+          <div class="field full">
+            <label>إيصال الدفع (اختياري بس بيأكد أوردرك أسرع)</label>
+            <div class="upload" id="receiptUpload">
+              <input type="file" name="إيصال_الدفع" accept="image/*" onchange="previewFile(this,'receiptUpload')">
+              <div class="u-default">
+                <div class="u-icon">🧾</div>
+                <div class="u-text">ارفعي صورة الإيصال</div>
+                <div class="u-hint">بعد ما تدفعي، صورة الإيصال بتأكد الأوردر</div>
+              </div>
+              <div class="upload-preview"><img id="receiptUploadPrev" alt="معاينة"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-pink">ابعتيلي الأوردر </button>
+        </div>
+        <div class="or-divider">أو</div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-teal" onclick="orderViaWhatsApp()">اطلبي عبر واتساب </button>
+        </div>
+        <p class="form-note">بضغطك على «ابعتيلي الأوردر» بتبعتيلي كل البيانات والصورة على إيميلي، وأرد عليكي لتأكيد الأوردر والشغل. الدفع بيكون قبل التسليم.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <div class="modal-checker" aria-hidden="true"></div>
+    <button class="modal-close" onclick="closeSuccess()" aria-label="إغلاق">×</button>
+    <div class="modal-body success-card">
+      <div class="success-icon">✓</div>
+      <h3>وصلني أوردرك! </h3>
+      <p>شكراً إنك اخترتي Cozy Lines. وصلتني بياناتك وصورتك، وهبدأ أرسم فور تأكيد الدفع. هرد عليكي قريب على الرقم اللي سجلتيه 🌸</p>
+      <button class="btn btn-pink" onclick="closeSuccess()">تمام، مستنية</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ⚙️ إعدادات الموقع — غيّري القيم دي بس وكل حاجة تشتغل
+   ========================================================= */
+const CONFIG = {
+  /* ✏️ حطي إيميلك هنا (بنفس الإيميل اللي هتوصلك عليه الأوردرات) */
+  email: "cozyylines@gmail.com",
+
+  /* ✏️ رقم واتساب بالصيغة الدولية (مثال مصر: 201xxxxxxxxx) */
+  whatsapp: "01200694218",
+
+  /* ✏️ حسابات السوشيال (بدون @) */
+  instagram: "cozyy_lines",
+  tiktok: "cozyy_lines",
+  facebook: "cozyy_lines",
+
+  /* ✏️ طرق الدفع — حطي أرقام حساباتك الحقيقية */
+  payments: {
+    instapay: { label:"إنستا باي",     handle:"jayda@instapay" },
+  },
+
+  /* ✏️ عدد الأشخاص المتاح اختياره في الفاتورة */
+  peopleOptions: ["1","2","3","4","5"],
+
+  /* ✏️ الأسعار حسب عدد الأشخاص لكل منتج (بالجنيه).
+        حطي سعر كل عدد جنب رقمه.
+        سيبيها فاضية "" → السعر هيتعرض "يتم تأكيده بعد الطلب".
+        الأسعار تحت دي اللي كتبتيه قبل كده (لشخص واحد) —
+        ابعتيلي أسعار ٢/٣/٤/٥ أشخاص لكل منتج وأظبطهالك. */
+  peoplePrices: {
+    frame:          { "1":"350", "2":"400", "3":"450", "4":"500", "5":"550" },
+    mug:            { "1":"400", "2":"450", "3":"500", "4":"550", "5":"600" },
+    "mug-hot":      { "1":"600", "2":"650", "3":"700", "4":"750", "5":"800" },
+    "acrylic-medal":{ "1":"150", "2":"200", "3":"250", "4":"300", "5":"350" },
+    "wood-medal":   { "1":"150", "2":"200", "3":"250", "4":"300", "5":"350" },
+    "acrylic-lamp": { "1":"800", "2":"850", "3":"900", "4":"950", "5":"1000" },
+    mirror:         { "1":"600", "2":"650", "3":"700", "4":"750", "5":"800" },
+    "wood-board":   { "1":"450", "2":"500", "3":"550", "4":"600", "5":"650" }
+  }
+};
+
+/* ===== بيانات المنتجات ===== */
+const PRODUCTS = [
+  { id:"frame",         name:"Frame ",            img:"assets/frame.jpeg",
+    desc: "handmade cute frame with people you love" },
+  { id:"mug",           name:"Ice coffe mug",          img:"assets/mug.jpeg",
+    desc:"handmade cute mug with people you love" },
+  { id:"mug-hot",       name:"Hot chocolate mug",         img:"assets/mug-hot.jpeg",
+    desc: "handmade cute mug with people you love"},
+  { id:"acrylic-medal", name:"Acrylic medal",          img:"assets/acrylic-medal.jpeg",
+    desc: "handmade cute medal with people you love" },
+  { id:"wood-medal",    name:"Wood medal",              img:"assets/wood-medal.jpeg",
+    desc:"handmade cute medal with people you love"  },
+  { id:"acrylic-lamp",  name:"Lamp acrylic",    img:"assets/acrylic-lamp.jpeg",
+    desc:"handmade cute lamp with people you love"   },
+  { id:"mirror",        name:"Mirror",              img:"assets/mirror.jpeg",
+    desc:"handmade cute mirror with people you love"  },
+  { id:"wood-board",    name:"Wood board",               img:"assets/wood-board.jpeg",
+    desc: "handmade cute board with people you love"  }
+];
+
+/* ===== Render product cards ===== */
+function renderProducts(){
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = PRODUCTS.map(p=>{
+    const p1 = CONFIG.peoplePrices[p.id] && CONFIG.peoplePrices[p.id]["1"];
+    const price = p1 ? `يبدأ من <b>${p1} ج.م</b>` : 'السعر حسب عدد الأشخاص';
+    return `
+    <article class="product-card">
+      <div class="product-media" onclick="openOrder('${p.id}')">
+        <img src="${p.img}" alt="${p.name} — Cozy Lines">
+        <span class="order-pill">📷 ارفعي صورتك</span>
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-price">السعر: ${price}</div>
+        <button class="btn btn-outline btn-small product-btn" onclick="openOrder('${p.id}')">اطلبي ${p.name}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ===== Render people (person-count) options + live price ===== */
+function renderPeopleOptions(product){
+  const box = document.getElementById('peopleOptions');
+  const prices = CONFIG.peoplePrices[product.id] || {};
+  box.innerHTML = CONFIG.peopleOptions.map(n=>{
+    const pr = prices[n];
+    const priceTxt = pr ? `${pr} ج.م` : 'يتم تأكيده';
+    const label = n==='1' ? 'شخص واحد' : `${n} أشخاص`;
+    const checked = n==='1' ? 'checked' : '';
+    return `<div class="pay-opt">
+      <input type="radio" name="عدد_الأشخاص" id="people_${n}" value="${n}" ${checked} onchange="selectPeople('${n}')">
+      <label for="people_${n}">${label}<span class="opt-price">${priceTxt}</span></label>
+    </div>`;
+  }).join('');
+  selectPeople('1');
+}
+function selectPeople(n){
+  if(!currentProduct) return;
+  const prices = CONFIG.peoplePrices[currentProduct.id] || {};
+  const pr = prices[n];
+  const sum = document.getElementById('peopleSummary');
+  const label = n==='1' ? 'شخص واحد' : `${n} أشخاص`;
+  if(pr){
+    sum.innerHTML = `الإجمالي: <b>${pr} ج.م</b> — لـ ${label}`;
+    document.getElementById('priceField').value = `${pr} ج.م (لـ ${label})`;
+  } else {
+    sum.innerHTML = `السعر بيتأكد بعد الطلب — لـ ${label} 💛`;
+    document.getElementById('priceField').value = `يتم تأكيده بعد الطلب (لـ ${label})`;
+  }
+  sum.classList.add('show');
+}
+
+/* ===== Render payment options ===== */
+function renderPayments(){
+  const box = document.getElementById('payOptions');
+  box.innerHTML = Object.keys(CONFIG.payments).map(k=>{
+    const p = CONFIG.payments[k];
+    return `
+    <div class="pay-opt">
+      <input type="radio" name="طريقة_الدفع" id="pay_${k}" value="${p.label}" onchange="showPayDetails('${k}')">
+      <label for="pay_${k}">${p.label}</label>
+    </div>`;
+  }).join('');
+}
+
+/* ===== Show payment details when selected ===== */
+function showPayDetails(key){
+  const p = CONFIG.payments[key];
+  const el = document.getElementById('payDetails');
+  let info = '';
+  if(key==='vodafone') info = `رقم محفظة فودافون كاش: <b dir="ltr">${p.number}</b> <span class="copy" onclick="copyTxt('${p.number}')">نسخ</span>`;
+  else if(key==='instapay') info = `عنوان إنستا باي: <b dir="ltr">${p.handle}</b> <span class="copy" onclick="copyTxt('${p.handle}')">نسخ</span>`;
+  else if(key==='fawry') info = `كود فوري: <b dir="ltr">${p.code}</b> <span class="copy" onclick="copyTxt('${p.code}')">نسخ</span>`;
+  else if(key==='bank') info = `حساب البنك: <b>${p.number}</b>`;
+  el.innerHTML = info + ' — بعد ما تدفعي، ارجعي ارفعي إيصال الدفع فوق ↑';
+  el.classList.add('show');
+}
+function copyTxt(t){ navigator.clipboard && navigator.clipboard.writeText(t); }
+/* normalize Egyptian local number (012...) to international (2012...) for wa.me */
+function waNumber(n){ n=String(n||'').replace(/\D/g,''); if(n.startsWith('0')) n='20'+n.slice(1); if(n.startsWith('20')) return n; return '20'+n; }
+
+/* ===== Render social links ===== */
+function renderSocial(){
+  const row = document.getElementById('socialRow');
+  const s = [];
+  if(CONFIG.instagram) s.push(`<a class="social" target="_blank" rel="noopener" href="https://www.instagram.com/${CONFIG.instagram}"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 1.17.05 1.97.24 2.67.51.72.28 1.33.66 1.94 1.27.61.61.99 1.22 1.27 1.94.27.7.46 1.5.51 2.67.06 1.2.07 1.6.07 4.8s0 3.6-.07 4.8c-.05 1.17-.24 1.97-.51 2.67-.28.72-.66 1.33-1.27 1.94-.61.61-1.22.99-1.94 1.27-.7.27-1.5.46-2.67.51-1.2.06-1.6.07-4.8.07s-3.6 0-4.8-.07c-1.17-.05-1.97-.24-2.67-.51a5.3 5.3 0 0 1-1.94-1.27 5.3 5.3 0 0 1-1.27-1.94c-.27-.7-.46-1.5-.51-2.67C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.8c.05-1.17.24-1.97.51-2.67.28-.72.66-1.33 1.27-1.94.61-.61 1.22-.99 1.94-1.27.7-.27 1.5-.46 2.67-.51C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.07-.9.04-1.38.2-1.7.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.32-.28.8-.32 1.7C3.2 8.5 3.2 8.9 3.2 12s0 3.5.07 4.7c.04.9.2 1.38.32 1.7.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.12.8.28 1.7.32 1.2.07 1.6.07 4.7.07s3.5 0 4.7-.07c.9-.04 1.38-.2 1.7-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.32.28-.8.32-1.7.07-1.2.07-1.6.07-4.7s0-3.5-.07-4.7c-.04-.9-.2-1.38-.32-1.7a2.9 2.9 0 0 0-.69-1.06 2.9 2.9 0 0 0-1.06-.69c-.32-.12-.8-.28-1.7-.32C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm6.1-.9a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>انستجرام</a>`);
+  if(CONFIG.tiktok) s.push(`<a class="social" target="_blank" rel="noopener" href="https://www.tiktok.com/@${CONFIG.tiktok}"><svg viewBox="0 0 24 24"><path d="M16.5 2h-3v13.5a2.5 2.5 0 1 1-2.5-2.5c.2 0 .4 0 .6.07V9.9a6 6 0 1 0 5 5.9V8.7a7.8 7.8 0 0 0 4.4 1.3V7a4.8 4.8 0 0 1-4.5-5z"/></svg>تيك توك</a>`);
+  if(CONFIG.facebook) s.push(`<a class="social" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61594847998848&mibextid=ZbWKwL"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>فيسبوك</a>`);
+  if(CONFIG.whatsapp) s.push(`<a class="social" target="_blank" rel="noopener" href="https://wa.me/${waNumber(CONFIG.whatsapp)}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>واتساب</a>`);
+  row.innerHTML = s.join('') || '<p>حطي روابطك في CONFIG</p>';
+  // floating whatsapp
+  document.getElementById('waFloat').href = CONFIG.whatsapp ? `https://wa.me/${waNumber(CONFIG.whatsapp)}` : '#';
+}
+
+/* ===== Open / close modal ===== */
+let currentProduct = null;
+function openOrder(id){
+  const p = (id && PRODUCTS.find(x=>x.id===id)) || PRODUCTS[0];
+  currentProduct = p;
+  document.getElementById('spImg').src = p.img;
+  document.getElementById('spName').textContent = p.name;
+  document.getElementById('productField').value = p.name;
+  renderPeopleOptions(p);
+  document.getElementById('orderModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  closeNav();
+}
+function closeOrder(){
+  document.getElementById('orderModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeSuccess(){
+  document.getElementById('successModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ===== file preview ===== */
+function previewFile(input, boxId){
+  const box = document.getElementById(boxId);
+  const file = input.files[0];
+  if(!file){ box.classList.remove('has-file'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById(boxId+'Prev').src = e.target.result;
+    box.classList.add('has-file');
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ===== form setup + submit ===== */
+function setupForm(){
+  const form = document.getElementById('orderForm');
+  form.action = `https://formsubmit.co/${encodeURIComponent(CONFIG.email)}`;
+  document.getElementById('nextUrl').value = location.href.split('?')[0] + '?sent=success';
+  form.addEventListener('submit', function(e){
+    // basic validation
+    const photo = form.querySelector('input[name="الصورة_المرجعية"]').files[0];
+    const name = form.querySelector('input[name="الاسم"]').value.trim();
+    const phone = form.querySelector('input[name="رقم_الموبايل"]').value.trim();
+    const pay = form.querySelector('input[name="طريقة_الدفع"]:checked');
+    if(!name){ alert('اكتبي اسمك الأول '); e.preventDefault(); return; }
+    if(!phone){ alert('اكتبي رقم موبايلك عشان أرد عليكي'); e.preventDefault(); return; }
+    if(!photo){ alert('ارفعي الصورة اللي عايزاها تترسم '); e.preventDefault(); return; }
+    if(!pay){ alert('اختاري طريقة الدفع '); e.preventDefault(); return; }
+    // let the form submit naturally to FormSubmit (handles file attachments)
+    const btn = form.querySelector('button[type=submit]');
+    btn.textContent = 'بتبعت... ';
+    btn.disabled = true;
+  });
+}
+
+/* ===== WhatsApp order ===== */
+function orderViaWhatsApp(){
+  const form = document.getElementById('orderForm');
+  const name = form.querySelector('input[name="الاسم"]').value.trim() || '—';
+  const phone = form.querySelector('input[name="رقم_الموبايل"]').value.trim() || '—';
+  const qty = form.querySelector('input[name="الكمية"]').value;
+  const people = (form.querySelector('input[name="عدد_الأشخاص"]:checked')||{}).value || '1';
+  const priceTxt = document.getElementById('priceField').value;
+  const notes = form.querySelector('textarea[name="ملاحظات"]').value.trim();
+  const pay = form.querySelector('input[name="طريقة_الدفع"]:checked');
+  let msg = `أهلاً! حابة أطلب من Cozy Lines \n\n`;
+  msg += `القطعة: ${currentProduct.name}\n`;
+  msg += `عدد الأشخاص: ${people==='1'?'شخص واحد':people+' أشخاص'}\n`;
+  if(priceTxt) msg += `السعر المعروض: ${priceTxt}\n`;
+  msg += `الاسم: ${name}\n`;
+  msg += `رقمي: ${phone}\n`;
+  msg += `الكمية: ${qty}\n`;
+  if(pay) msg += `طريقة الدفع: ${pay.value}\n`;
+  if(notes) msg += `ملاحظات: ${notes}\n`;
+  msg += `\nهبعثلك الصورة اللي عايزاها تترسم هنا في الشات `;
+  const url = `https://wa.me/${waNumber(CONFIG.whatsapp)}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* ===== nav ===== */
+function toggleNav(){ document.getElementById('navLinks').classList.toggle('open'); }
+function closeNav(){ document.getElementById('navLinks').classList.remove('open'); }
+
+/* ===== init ===== */
+document.getElementById('year').textContent = new Date().getFullYear();
+renderProducts();
+renderPayments();
+renderSocial();
+setupForm();
+
+// show floating whatsapp only after scrolling past the hero (so it never covers hero content)
+const waFloat = document.getElementById('waFloat');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 450){ waFloat.classList.add('show'); }
+  else{ waFloat.classList.remove('show'); }
+},{passive:true});
+
+// close modal on backdrop click
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click', e=>{ if(e.target===m){ m.classList.remove('open'); document.body.style.overflow=''; } });
+});
+// esc to close
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeOrder(); closeSuccess(); }
+});
+
+// show success if returned from FormSubmit
+if(new URLSearchParams(location.search).get('sent')==='success'){
+  setTimeout(()=>{ document.getElementById('successModal').classList.add('open'); document.body.style.overflow='hidden'; },300);
+  history.replaceState({},'',location.pathname);
+}
+</script>
+</body>
+</html>
