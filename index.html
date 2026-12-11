@@ -388,6 +388,52 @@ a{color:inherit;text-decoration:none}
   .form-actions .btn{min-width:100%}
   .modal-body{padding:18px 16px 22px}
 }
+/* ===== cart ===== */
+.cart-btn{position:relative;background:var(--cream);border:2px solid var(--pink-check);border-radius:14px 10px 16px 8px;width:46px;height:46px;font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--pink-check);transition:.15s;flex-shrink:0}
+.cart-btn:hover{background:var(--pink-soft)}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:var(--pink);color:#fff;font-size:.66rem;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 5px;font-family:"Cairo",sans-serif}
+.cart-badge.show{display:flex}
+.cart-overlay{position:fixed;inset:0;background:rgba(60,40,50,.45);opacity:0;visibility:hidden;transition:.3s;z-index:1150}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cream);box-shadow:-8px 0 30px rgba(0,0,0,.15);transform:translateX(110%);transition:transform .3s ease;z-index:1200;display:flex;flex-direction:column}
+.cart-drawer.open{transform:none}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:2px dashed var(--pink-check);background:var(--pink-soft)}
+.cart-head h3{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--pink);font-size:1.3rem;margin:0}
+.cart-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--taupe);line-height:1;padding:0 4px}
+.cart-items{flex:1;overflow-y:auto;padding:14px 18px}
+.cart-empty{text-align:center;color:var(--taupe);padding:50px 20px;font-family:"Patrick Hand",cursive;font-size:1.15rem;line-height:1.8}
+.cart-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--pink-check);border-radius:16px;padding:10px;margin-bottom:12px}
+.cart-item img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.cart-item .ci-info{flex:1;min-width:0}
+.ci-name{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--ink);font-size:.95rem;line-height:1.2}
+.ci-meta{font-size:.78rem;color:var(--taupe);margin-top:2px}
+.ci-price{font-weight:700;color:var(--pink);font-family:"Cairo",sans-serif;font-size:.88rem;margin-top:3px}
+.ci-qty{display:flex;align-items:center;gap:6px;margin-top:7px}
+.ci-qty button{width:26px;height:26px;border:2px solid var(--pink-check);background:var(--cream);border-radius:8px;cursor:pointer;font-weight:700;color:var(--pink);line-height:1;font-size:1rem}
+.ci-qty button:hover{background:var(--pink-soft)}
+.ci-qty span{min-width:24px;text-align:center;font-weight:700;font-family:"Cairo",sans-serif}
+.ci-remove{background:none;border:none;color:var(--taupe);cursor:pointer;font-size:1.1rem;padding:2px 4px;align-self:flex-start}
+.ci-remove:hover{color:var(--pink)}
+.cart-foot{padding:16px 20px;border-top:2px dashed var(--pink-check);background:var(--pink-soft)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.2rem;color:var(--ink);margin-bottom:12px}
+.cart-total b{color:var(--pink)}
+.cart-foot .btn{width:100%;margin-bottom:8px}
+.cart-foot .btn:last-child{margin-bottom:0}
+.add-confirm{display:none;background:var(--mint);border:2px dashed var(--pink-check);border-radius:16px;padding:16px;text-align:center;margin-top:14px}
+.add-confirm.show{display:block}
+.ac-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.2rem;color:var(--teal);margin-bottom:4px}
+.ac-sub{font-size:.9rem;color:var(--ink);margin-bottom:12px;line-height:1.5}
+.ac-btns{display:flex;gap:10px}
+.ac-btns .btn{flex:1}
+.cart-summary{background:#fff;border:2px solid var(--pink-check);border-radius:16px;padding:12px 14px;margin-bottom:14px;max-height:220px;overflow-y:auto}
+.cs-head{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--pink);font-size:1.05rem;margin-bottom:6px}
+.cs-item{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;padding:6px 0;border-bottom:1px dashed var(--pink-check);color:var(--ink)}
+.cs-item:last-of-type{border-bottom:none}
+.cs-total{display:flex;justify-content:space-between;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--pink);margin-top:8px;padding-top:8px;border-top:2px solid var(--pink-check);font-size:1.05rem}
+@media (max-width:640px){
+  .cart-drawer{width:100%}
+  .ac-btns{flex-direction:column}
+}
 </style>
 </head>
 <body>
@@ -407,6 +453,7 @@ a{color:inherit;text-decoration:none}
       <a href="#how">إزاي تطلبي</a>
       <a href="#contact">تواصلي</a>
     </nav>
+    <button class="cart-btn" onclick="openCart()" aria-label="سلة التسوق">🛒<span class="cart-badge" id="cartCount"></span></button>
     <button class="btn btn-pink btn-small nav-cta" onclick="openOrder()">اطلبي دلوقتي </button>
     <button class="nav-toggle" aria-label="القائمة" onclick="toggleNav()">☰</button>
   </div>
@@ -447,7 +494,7 @@ a{color:inherit;text-decoration:none}
     <div class="about-text">
       <span class="eyebrow">قصة Cozy Lines</span>
       <p class="lead">كل بورتريه بيترسم بإيدي من الصفر، مش Ai ولا تطبيق جاهز.</p>
-      <p>Cozy Lines بدأت من شغفي بالرسم وبالحاجة إننا نخلي اللحظات الحلوة والناس اللي بنحبها تفضل قدامنا كل يوم، على قطعة تحبها وتستخدمها. كل خط بيرسم بإيدِك، بألوان  دافية وبلمسة  تليق على أي ركن في بيتك أو هدية لحد تحبه.</p>
+      <p>Cozy Lines بدأت من شغفي بالرسم وبالحاجة إننا نخلي اللحظات الحلوة والناس اللي بنحبها تفضل قدامنا كل يوم، على قطعة تحبها وتستخدمها. كل خط بيرسم بإيدِك، وبلمسة  تليق على أي ركن في بيتك أو هدية لحد تحبه.</p>
       <p>بتختاري القطعة ، ترفعيلي الصورة اللي عايزاها تترسم، وأنا أبدأ أرسمها بكل حب وأوصّلهالك في الميعاد  </p>
     </div>
     <div class="about-card">
@@ -463,7 +510,7 @@ a{color:inherit;text-decoration:none}
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">اختاري قطعتك</span>
-      <h2 class="section-title">شغلنا</h2>
+      <h2 class="section-title">شغلي</h2>
       <p class="section-intro">دوسي على صورة أي قطعة عشان ترفعي صورتك وتبدأي الأوردر.</p>
     </div>
     <div class="products-grid" id="productsGrid"></div>
@@ -528,8 +575,8 @@ a{color:inherit;text-decoration:none}
     <div class="modal-checker" aria-hidden="true"></div>
     <button class="modal-close" onclick="closeOrder()" aria-label="إغلاق">×</button>
     <div class="modal-body">
-      <h2 class="modal-title">اطلبي بورتريهك </h2>
-      <p class="modal-sub">املي البيانات وارفعي صورتك وهبدأ أرسمها فور تأكيد الدفع</p>
+      <h2 class="modal-title">أضيفي للسلة</h2>
+      <p class="modal-sub">اختاري عدد الأشخاص والكمية وضيفيها لسلتك — تكملي تسوق ولا تروحي للدفع</p>
 
       <div class="selected-product" id="selectedProduct">
         <img id="spImg" src="assets/frame.jpeg" alt="">
@@ -539,20 +586,67 @@ a{color:inherit;text-decoration:none}
         </div>
       </div>
 
-      <form id="orderForm" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value=" أوردر جديد من Cozy Lines">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" id="nextUrl" value="">
-        <input type="hidden" name="المنتج" id="productField" value="">
-
+      <form id="orderForm" onsubmit="return false">
         <div class="form-grid">
           <div class="field full">
             <label>عدد الأشخاص في البورتريه <span class="req">*</span></label>
             <div class="pay-options people-options" id="peopleOptions"></div>
             <div class="people-summary" id="peopleSummary"></div>
-            <input type="hidden" name="السعر_المعروض" id="priceField" value="">
+            <input type="hidden" id="priceField" value="">
           </div>
+          <div class="field">
+            <label>الكمية</label>
+            <input type="number" id="addQty" value="1" min="1" max="20">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-pink" onclick="addToCart()">أضيفي للسلة </button>
+        </div>
+
+        <div class="add-confirm" id="addConfirm">
+          <div class="ac-title">تمت الإضافة للسلة </div>
+          <div class="ac-sub" id="acSub">اتضافت للسلة — تكملي تسوق ولا نروح للدفع؟</div>
+          <div class="ac-btns">
+            <button type="button" class="btn btn-outline" onclick="closeOrder()">تابعي التسوق </button>
+            <button type="button" class="btn btn-teal" onclick="closeOrder();openCart()">الذهاب للدفع </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق">
+  <div class="cart-head">
+    <h3>🛒</h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <div class="modal-checker" aria-hidden="true"></div>
+    <button class="modal-close" onclick="closeCheckout()" aria-label="إغلاق">×</button>
+    <div class="modal-body">
+      <h2 class="modal-title">إتمام الشراء </h2>
+      <p class="modal-sub">املي بياناتك وارفعي صورة المرجع وهأكّدلك الأوردر كامل</p>
+
+      <div class="cart-summary" id="checkoutSummary"></div>
+
+      <form id="checkoutForm" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="أوردر جديد من Cozy Lines (سلة)">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="coNextUrl" value="">
+        <input type="hidden" name="تفاصيل_السلة" id="cartField" value="">
+
+        <div class="form-grid">
           <div class="field">
             <label>الاسم <span class="req">*</span></label>
             <input type="text" name="الاسم" required placeholder="اسمك">
@@ -561,39 +655,31 @@ a{color:inherit;text-decoration:none}
             <label>رقم الموبايل <span class="req">*</span></label>
             <input type="tel" name="رقم_الموبايل" required placeholder="01xxxxxxxxx" dir="ltr">
           </div>
-          <div class="field">
+          <div class="field full">
             <label>إيميل (اختياري)</label>
             <input type="email" name="الإيميل" placeholder="email@example.com" dir="ltr">
           </div>
-          <div class="field">
-            <label>الكمية</label>
-            <input type="number" name="الكمية" value="1" min="1" max="20">
-          </div>
-
           <div class="field full">
-            <label>ارفعي الصورة اللي عايزاها تترسم <span class="req">*</span></label>
+            <label>ارفعي صورة المرجع للبورتريه <span class="req">*</span></label>
             <div class="upload" id="photoUpload">
               <input type="file" name="الصورة_المرجعية" accept="image/*" required onchange="previewFile(this,'photoUpload')">
               <div class="u-default">
                 <div class="u-icon">📷</div>
                 <div class="u-text">دوسي هنا وارفعي صورتك</div>
-                <div class="u-hint">JPG / PNG — وضوح عالي عشان رسم أدق</div>
+                <div class="u-hint">لو طالبة أكتر من بورتريه مختلف، ارفعي صورة هنا وابعتيلي الباقي على واتساب</div>
               </div>
               <div class="upload-preview"><img id="photoUploadPrev" alt="معاينة"></div>
             </div>
           </div>
-
           <div class="field full">
             <label>ملاحظات (اختياري)</label>
             <textarea name="ملاحظات" placeholder="خلفية، ألوان، نص تحب أكتبه، تفاصيل معينة..."></textarea>
           </div>
-
           <div class="field full">
             <label>طريقة الدفع <span class="req">*</span></label>
             <div class="pay-options" id="payOptions"></div>
             <div class="pay-details" id="payDetails"></div>
           </div>
-
           <div class="field full">
             <label>إيصال الدفع (اختياري بس بيأكد أوردرك أسرع)</label>
             <div class="upload" id="receiptUpload">
@@ -613,9 +699,9 @@ a{color:inherit;text-decoration:none}
         </div>
         <div class="or-divider">أو</div>
         <div class="form-actions">
-          <button type="button" class="btn btn-teal" onclick="orderViaWhatsApp()">اطلبي عبر واتساب </button>
+          <button type="button" class="btn btn-teal" onclick="checkoutViaWhatsApp()">اطلبي عبر واتساب </button>
         </div>
-        <p class="form-note">بضغطك على «ابعتيلي الأوردر» بتبعتيلي كل البيانات والصورة على إيميلي، وأرد عليكي لتأكيد الأوردر والشغل. الدفع بيكون قبل التسليم.</p>
+        <p class="form-note">بضغطك على «ابعتيلي الأوردر» بتبعتيلي كل البيانات والسلة والصورة على إيميلي، وأرد عليكي لتأكيد الأوردر. الدفع بيكون قبل التسليم.</p>
       </form>
     </div>
   </div>
@@ -653,7 +739,7 @@ const CONFIG = {
 
   /* ✏️ طرق الدفع — حطي أرقام حساباتك الحقيقية */
   payments: {
-    instapay: { label:"إنستا باي",     handle:"jayda@instapay" },
+    instapay: { label:"إنستا باي",     handle:"01099066249" },
   },
 
   /* ✏️ عدد الأشخاص المتاح اختياره في الفاتورة */
@@ -706,13 +792,13 @@ function renderProducts(){
     <article class="product-card">
       <div class="product-media" onclick="openOrder('${p.id}')">
         <img src="${p.img}" alt="${p.name} — Cozy Lines">
-        <span class="order-pill">📷 ارفعي صورتك</span>
+        <span class="order-pill"> أضيفي للسلة</span>
       </div>
       <div class="product-body">
         <h3 class="product-name">${p.name}</h3>
         <p class="product-desc">${p.desc}</p>
         <div class="product-price">السعر: ${price}</div>
-        <button class="btn btn-outline btn-small product-btn" onclick="openOrder('${p.id}')">اطلبي ${p.name}</button>
+        <button class="btn btn-outline btn-small product-btn" onclick="openOrder('${p.id}')">أضيفي للسلة </button>
       </div>
     </article>`;
   }).join('');
@@ -744,10 +830,84 @@ function selectPeople(n){
     sum.innerHTML = `الإجمالي: <b>${pr} ج.م</b> — لـ ${label}`;
     document.getElementById('priceField').value = `${pr} ج.م (لـ ${label})`;
   } else {
-    sum.innerHTML = `السعر بيتأكد بعد الطلب — لـ ${label} 💛`;
+    sum.innerHTML = `السعر بيتأكد بعد الطلب — لـ ${label} `;
     document.getElementById('priceField').value = `يتم تأكيده بعد الطلب (لـ ${label})`;
   }
   sum.classList.add('show');
+}
+
+/* ===== cart ===== */
+let cart = [];
+function addToCart(){
+  if(!currentProduct) return;
+  const people = (document.querySelector('input[name="عدد_الأشخاص"]:checked')||{}).value || '1';
+  const qty = Math.max(1, parseInt(document.getElementById('addQty').value,10) || 1);
+  const prices = CONFIG.peoplePrices[currentProduct.id] || {};
+  const unitPrice = prices[people] || '';
+  const peopleLabel = people==='1' ? 'شخص واحد' : people+' أشخاص';
+  const existing = cart.find(i=>i.productId===currentProduct.id && i.peopleCount===people);
+  if(existing){ existing.qty += qty; }
+  else { cart.push({ uid:String(Date.now())+Math.floor(Math.random()*999), productId:currentProduct.id, productName:currentProduct.name, img:currentProduct.img, peopleCount:people, peopleLabel, unitPrice, qty }); }
+  renderCart();
+  const ac = document.getElementById('addConfirm');
+  ac.classList.add('show');
+  document.getElementById('acSub').textContent = cart.length>1 ? `عندك ${cart.length} نوع في السلة — تكملي تسوق ولا نروح للدفع؟` : 'اتضافت للسلة — تكملي تسوق ولا نروح للدفع؟';
+}
+function renderCart(){
+  const items = document.getElementById('cartItems');
+  const foot = document.getElementById('cartFoot');
+  const badge = document.getElementById('cartCount');
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  if(count>0){ badge.textContent=count; badge.classList.add('show'); } else { badge.classList.remove('show'); badge.textContent=''; }
+  if(cart.length===0){
+    items.innerHTML = '<div class="cart-empty">🌸<br>اختاري قطعة وضيفيها هنا</div>';
+    foot.innerHTML = '<button class="btn btn-outline" onclick="closeCart()">تابعي التسوق</button>';
+    return;
+  }
+  items.innerHTML = cart.map(i=>`
+    <div class="cart-item">
+      <img src="${i.img}" alt="${i.productName}">
+      <div class="ci-info">
+        <div class="ci-name">${i.productName}</div>
+        <div class="ci-meta">لـ ${i.peopleLabel}</div>
+        <div class="ci-price">${i.unitPrice? i.unitPrice+' ج.م / للقطعة' : 'السعر يتأكد بعد الطلب'}</div>
+        <div class="ci-qty">
+          <button onclick="changeQty('${i.uid}',-1)" aria-label="نقص">−</button>
+          <span>${i.qty}</span>
+          <button onclick="changeQty('${i.uid}',1)" aria-label="زود">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" onclick="removeItem('${i.uid}')" aria-label="حذف">deselect</button>
+    </div>`).join('');
+  const total = cartTotal();
+  foot.innerHTML = `
+    <div class="cart-total">الإجمالي: <b>${total!==null? total+' ج.م' : 'يتأكد بعد الطلب'}</b></div>
+    <button class="btn btn-pink" onclick="openCheckout()">إتمام الشراء </button>
+    <button class="btn btn-outline" onclick="closeCart()">تابعي التسوق </button>`;
+}
+function changeQty(uid,d){ const i=cart.find(x=>x.uid===uid); if(i){ i.qty=Math.max(1,i.qty+d); renderCart(); } }
+function removeItem(uid){ cart=cart.filter(x=>x.uid!==uid); renderCart(); }
+function cartTotal(){
+  let sum=0, hasPrice=true;
+  cart.forEach(i=>{ if(i.unitPrice && !isNaN(+i.unitPrice)){ sum += (+i.unitPrice)*i.qty; } else { hasPrice=false; } });
+  return hasPrice ? sum : null;
+}
+function openCart(){ closeOrder(); closeCheckout(); document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; closeNav(); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function openCheckout(){
+  if(cart.length===0){ alert('سلتك فاضية — ضيفي قطعة الأول'); return; }
+  closeCart();
+  renderCheckoutSummary();
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('open'); document.body.style.overflow=''; }
+function renderCheckoutSummary(){
+  const box = document.getElementById('checkoutSummary');
+  const total = cartTotal();
+  const itemsHtml = cart.map(i=>`<div class="cs-item"><span>${i.productName} — لـ ${i.peopleLabel} ×${i.qty}</span><span>${i.unitPrice? (+i.unitPrice)*i.qty+' ج.م' : 'يتأكد'}</span></div>`).join('');
+  box.innerHTML = `<div class="cs-head"> سلتك (${cart.length})</div>${itemsHtml}<div class="cs-total">الإجمالي: <span>${total!==null? total+' ج.م':'يتأكد بعد الطلب'}</span></div>`;
+  document.getElementById('cartField').value = cart.map(i=>`${i.productName} — لـ ${i.peopleLabel} × ${i.qty} = ${i.unitPrice?(+i.unitPrice)*i.qty+' ج.م':'يتأكد'}`).join(' | ') + (total!==null? ` | الإجمالي: ${total} ج.م`:' | الإجمالي: يتأكد بعد الطلب');
 }
 
 /* ===== Render payment options ===== */
@@ -772,7 +932,7 @@ function showPayDetails(key){
   else if(key==='instapay') info = `عنوان إنستا باي: <b dir="ltr">${p.handle}</b> <span class="copy" onclick="copyTxt('${p.handle}')">نسخ</span>`;
   else if(key==='fawry') info = `كود فوري: <b dir="ltr">${p.code}</b> <span class="copy" onclick="copyTxt('${p.code}')">نسخ</span>`;
   else if(key==='bank') info = `حساب البنك: <b>${p.number}</b>`;
-  el.innerHTML = info + ' — بعد ما تدفعي، ارجعي ارفعي إيصال الدفع فوق ↑';
+  el.innerHTML = info + ' — بعد ما تدفعي، ارجعي ارفعي إيصال الدفع تحت ';
   el.classList.add('show');
 }
 function copyTxt(t){ navigator.clipboard && navigator.clipboard.writeText(t); }
@@ -795,12 +955,14 @@ function renderSocial(){
 /* ===== Open / close modal ===== */
 let currentProduct = null;
 function openOrder(id){
+  closeCart();
   const p = (id && PRODUCTS.find(x=>x.id===id)) || PRODUCTS[0];
   currentProduct = p;
   document.getElementById('spImg').src = p.img;
   document.getElementById('spName').textContent = p.name;
-  document.getElementById('productField').value = p.name;
   renderPeopleOptions(p);
+  const q=document.getElementById('addQty'); if(q) q.value=1;
+  const ac=document.getElementById('addConfirm'); if(ac) ac.classList.remove('show');
   document.getElementById('orderModal').classList.add('open');
   document.body.style.overflow='hidden';
   closeNav();
@@ -828,49 +990,44 @@ function previewFile(input, boxId){
 }
 
 /* ===== form setup + submit ===== */
-function setupForm(){
-  const form = document.getElementById('orderForm');
+function setupCheckout(){
+  const form = document.getElementById('checkoutForm');
   form.action = `https://formsubmit.co/${encodeURIComponent(CONFIG.email)}`;
-  document.getElementById('nextUrl').value = location.href.split('?')[0] + '?sent=success';
+  document.getElementById('coNextUrl').value = location.href.split('?')[0] + '?sent=success';
   form.addEventListener('submit', function(e){
-    // basic validation
+    if(cart.length===0){ alert('سلتك فاضية — ضيفي قطعة الأول'); e.preventDefault(); return; }
     const photo = form.querySelector('input[name="الصورة_المرجعية"]').files[0];
     const name = form.querySelector('input[name="الاسم"]').value.trim();
     const phone = form.querySelector('input[name="رقم_الموبايل"]').value.trim();
     const pay = form.querySelector('input[name="طريقة_الدفع"]:checked');
-    if(!name){ alert('اكتبي اسمك الأول '); e.preventDefault(); return; }
+    if(!name){ alert('اكتبي اسمك الأول'); e.preventDefault(); return; }
     if(!phone){ alert('اكتبي رقم موبايلك عشان أرد عليكي'); e.preventDefault(); return; }
-    if(!photo){ alert('ارفعي الصورة اللي عايزاها تترسم '); e.preventDefault(); return; }
-    if(!pay){ alert('اختاري طريقة الدفع '); e.preventDefault(); return; }
-    // let the form submit naturally to FormSubmit (handles file attachments)
+    if(!photo){ alert('ارفعي صورة المرجع للبورتريه'); e.preventDefault(); return; }
+    if(!pay){ alert('اختاري طريقة الدفع'); e.preventDefault(); return; }
     const btn = form.querySelector('button[type=submit]');
-    btn.textContent = 'بتبعت... ';
+    btn.textContent = 'بتبعت...';
     btn.disabled = true;
   });
 }
 
 /* ===== WhatsApp order ===== */
-function orderViaWhatsApp(){
-  const form = document.getElementById('orderForm');
+function checkoutViaWhatsApp(){
+  const form = document.getElementById('checkoutForm');
   const name = form.querySelector('input[name="الاسم"]').value.trim() || '—';
   const phone = form.querySelector('input[name="رقم_الموبايل"]').value.trim() || '—';
-  const qty = form.querySelector('input[name="الكمية"]').value;
-  const people = (form.querySelector('input[name="عدد_الأشخاص"]:checked')||{}).value || '1';
-  const priceTxt = document.getElementById('priceField').value;
   const notes = form.querySelector('textarea[name="ملاحظات"]').value.trim();
   const pay = form.querySelector('input[name="طريقة_الدفع"]:checked');
-  let msg = `أهلاً! حابة أطلب من Cozy Lines \n\n`;
-  msg += `القطعة: ${currentProduct.name}\n`;
-  msg += `عدد الأشخاص: ${people==='1'?'شخص واحد':people+' أشخاص'}\n`;
-  if(priceTxt) msg += `السعر المعروض: ${priceTxt}\n`;
-  msg += `الاسم: ${name}\n`;
-  msg += `رقمي: ${phone}\n`;
-  msg += `الكمية: ${qty}\n`;
+  if(cart.length===0){ alert('سلتك فاضية — ضيفي قطعة الأول'); return; }
+  let msg = `أهلاً! حابة أطلب من Cozy Lines 🛒\n\n`;
+  cart.forEach((i,idx)=>{ msg += `${idx+1}) ${i.productName} — لـ ${i.peopleLabel} × ${i.qty}${i.unitPrice? ' = '+((+i.unitPrice)*i.qty)+' ج.م':''}\n`; });
+  const total = cartTotal();
+  msg += total!==null? `\nالإجمالي: ${total} ج.م\n` : '\nالإجمالي: يتأكد بعد الطلب\n';
+  msg += `\nالاسم: ${name}\nرقمي: ${phone}\n`;
   if(pay) msg += `طريقة الدفع: ${pay.value}\n`;
   if(notes) msg += `ملاحظات: ${notes}\n`;
-  msg += `\nهبعثلك الصورة اللي عايزاها تترسم هنا في الشات `;
+  msg += `\nهبعثلك صورة/صور المرجع هنا في الشات 📷`;
   const url = `https://wa.me/${waNumber(CONFIG.whatsapp)}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
+  window.open(url,'_blank');
 }
 
 /* ===== nav ===== */
@@ -882,7 +1039,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 renderProducts();
 renderPayments();
 renderSocial();
-setupForm();
+renderCart();
+setupCheckout();
 
 // show floating whatsapp only after scrolling past the hero (so it never covers hero content)
 const waFloat = document.getElementById('waFloat');
@@ -897,11 +1055,12 @@ document.querySelectorAll('.modal').forEach(m=>{
 });
 // esc to close
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape'){ closeOrder(); closeSuccess(); }
+  if(e.key==='Escape'){ closeOrder(); closeSuccess(); closeCheckout(); closeCart(); }
 });
 
 // show success if returned from FormSubmit
 if(new URLSearchParams(location.search).get('sent')==='success'){
+  cart=[]; renderCart();
   setTimeout(()=>{ document.getElementById('successModal').classList.add('open'); document.body.style.overflow='hidden'; },300);
   history.replaceState({},'',location.pathname);
 }
